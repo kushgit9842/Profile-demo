@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Kushagra Kaushal · Software Engineer</title>
+  <script>
+    const themeKey = 'kushagra-profile-theme';
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    let chosenTheme;
+    try {
+      const storedTheme = localStorage.getItem(themeKey);
+      if (storedTheme === 'dark' || storedTheme === 'light') chosenTheme = storedTheme;
+    } catch {
+      // The toggle still works when the browser blocks local storage.
+    }
+
+    function currentTheme() {
+      return chosenTheme ?? (systemTheme.matches ? 'dark' : 'light');
+    }
+
+    document.documentElement.dataset.theme = currentTheme();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f1f3ed;
+      --card: #fffefb;
+      --ink: #142b23;
+      --muted: #425a50;
+      --line: #d6e0d7;
+      --tag: #eef4ed;
+      --accent: #255944;
+      --halo: #dfe8da;
+      --shadow: 0 12px 36px #1b372410, 0 2px 5px #1b372409;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #101813;
+      --card: #18251e;
+      --ink: #eef6ef;
+      --muted: #afc4b7;
+      --line: #384d41;
+      --tag: #24372d;
+      --accent: #c0e4ce;
+      --halo: #1a2b21;
+      --shadow: 0 12px 36px #0003, 0 2px 5px #0002;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: clamp(1rem, 4vw, 3rem);
+      color: var(--ink);
+      background: radial-gradient(ellipse at 50% 32%, var(--halo), transparent 72%), var(--page);
+      font-family: system-ui, sans-serif;
+    }
+
+    .profile {
+      width: min(100%, 44rem);
+      min-width: 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .cover {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      justify-content: space-between;
+      gap: .5rem;
+      align-items: flex-start;
+      height: clamp(7.5rem, 20vw, 10rem);
+      padding: clamp(.85rem, 3vw, 1.25rem);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 25% 130%, #45836a, transparent 53%),
+        linear-gradient(120deg, #112e25, #244f40);
+    }
+
+    .cover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        repeating-radial-gradient(circle at 73% 134%, transparent 0 1.45rem, #c4e6c537 1.45rem calc(1.45rem + 1px)),
+        radial-gradient(circle, #d4ebcc62 1px, transparent 1.5px) 0 0 / 1.1rem 1.1rem;
+      mask-image: linear-gradient(110deg, transparent 10%, black 85%);
+    }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .5rem .75rem;
+      margin-block: .25rem;
+      border-radius: 999px;
+      background: #16382d;
+      color: #dbefd5;
+      font-size: .8rem;
+      font-weight: 600;
+    }
+
+    .availability::before {
+      content: "";
+      width: .45rem;
+      height: .45rem;
+      border-radius: 50%;
+      background: #addb9d;
+    }
+
+    .contact-actions {
+      margin-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .375rem 1rem;
+    }
+
+    .contact-actions a, #copy-email {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font: 600 .9rem/1.3 system-ui, sans-serif;
+    }
+
+    .contact-actions a {
+      color: var(--accent);
+      text-underline-offset: .24em;
+    }
+
+    #copy-email {
+      padding: .6rem 1rem;
+      border: 1px solid transparent;
+      border-radius: .7rem;
+      background: var(--ink);
+      color: var(--card);
+      cursor: pointer;
+    }
+
+    .contact-actions :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    #copy-status {
+      margin-top: .375rem;
+      min-height: 1.4em;
+      font-size: .8125rem;
+      line-height: 1.4;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      min-height: 44px;
+      padding: .5rem .85rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--ink);
+      font: 600 .85rem/1.2 system-ui, sans-serif;
+      cursor: pointer;
+    }
+
+    .theme-toggle[hidden] { display: none; }
+    .theme-toggle:hover { background: var(--tag); }
+    .theme-toggle:focus-visible { outline: 2px solid #d6f7c7; outline-offset: 4px; }
+    .theme-toggle svg { width: 1rem; height: 1rem; flex: none; }
+    .sun, [data-theme="dark"] .moon { display: none; }
+    [data-theme="dark"] .sun { display: block; }
+
+    .details { padding: 0 clamp(1.25rem, 5vw, 3rem) clamp(1.75rem, 5vw, 2.75rem); }
+
+    .monogram {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: clamp(4.5rem, 16vw, 6rem);
+      aspect-ratio: 1;
+      margin-top: -2.35rem;
+      margin-bottom: 1.25rem;
+      border: .3rem solid var(--card);
+      border-radius: 1.45rem;
+      background: #d8ebc9;
+      color: #204636;
+      font: 600 clamp(1.5rem, 6vw, 2.35rem)/1 Georgia, serif;
+      letter-spacing: -.055em;
+    }
+
+    h1 {
+      margin: 0;
+      font: 400 clamp(2.125rem, 6.5vw, 3.5rem)/1.1 Georgia, serif;
+      letter-spacing: -.04em;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+    }
+
+    .role {
+      margin: .7rem 0 0;
+      color: var(--muted);
+      font-size: clamp(.95rem, 2.6vw, 1.1rem);
+      line-height: 1.6;
+      text-wrap: pretty;
+    }
+
+    .role strong { color: var(--ink); font-weight: 600; }
+
+    .skills {
+      margin-top: clamp(1.4rem, 4vw, 2rem);
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 .75rem;
+      color: var(--muted);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      max-width: 100%;
+      padding: .5rem .875rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--tag);
+      color: var(--accent);
+      font-size: .86rem;
+      font-weight: 600;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+  <main class="profile" aria-labelledby="profile-name">
+    <div class="cover">
+      <span class="availability">Open to Remote</span>
+      <button type="button" class="theme-toggle" hidden>
+        <svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.8 14.3A9 9 0 0 1 9.7 3.2 9 9 0 1 0 20.8 14.3Z"/>
+        </svg>
+        <svg class="sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/>
+        </svg>
+        <span class="theme-label">Dark mode</span>
+      </button>
+    </div>
+    <div class="details">
+      <div class="monogram" aria-hidden="true">KK</div>
+      <h1 id="profile-name">Kushagra Kaushal</h1>
+      <p class="role"><strong>Software Engineer</strong> — GenAI, RAG &amp; Multi-Agent Systems</p>
+      <section class="skills" aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Skills</h2>
+        <ul role="list">
+          <li>Python &amp; Azure OpenAI</li>
+          <li>LangChain &amp; MCP</li>
+          <li>React/Node/PostgreSQL</li>
+        </ul>
+      </section>
+      <div class="contact-actions" role="group" aria-label="Contact">
+        <button id="copy-email" type="button" data-email="kishukaushal2004@gmail.com" disabled>Copy Email</button>
+        <a id="linkedin" href="https://www.linkedin.com/in/kushagra1212">LinkedIn</a>
+        <a id="github" href="https://github.com/kushgit9842">GitHub</a>
+      </div>
+      <div id="copy-status" role="status"></div>
+    </div>
+  </main>
+  <script>
+    const themeToggle = document.querySelector('.theme-toggle');
+    const themeLabel = document.querySelector('.theme-label');
+
+    function applyTheme() {
+      const theme = currentTheme();
+      document.documentElement.dataset.theme = theme;
+      themeLabel.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      chosenTheme = currentTheme() === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      try {
+        localStorage.setItem(themeKey, chosenTheme);
+      } catch {
+        // Keep the active theme for this visit.
+      }
+    });
+
+    systemTheme.addEventListener('change', applyTheme);
+    applyTheme();
+    themeToggle.hidden = false;
+
+    const copyButton = document.getElementById('copy-email');
+    const copyStatus = document.getElementById('copy-status');
+    const email = copyButton.dataset.email;
+    copyButton.disabled = !email;
+    let copying = false;
+    let resetConfirmation;
+
+    function copyWithSelection(text) {
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.readOnly = true;
+      field.style.cssText = 'position:fixed;top:0;left:-9999px';
+      const previousFocus = document.activeElement;
+      document.body.append(field);
+      try {
+        field.select();
+        return document.execCommand('copy');
+      } catch {
+        return false;
+      } finally {
+        field.remove();
+        previousFocus?.focus({ preventScroll: true });
+      }
+    }
+
+    copyButton.addEventListener('click', async () => {
+      if (copying || !email) return;
+      copying = true;
+      clearTimeout(resetConfirmation);
+      copyStatus.textContent = '';
+      let copied;
+      try {
+        await navigator.clipboard.writeText(email);
+        copied = true;
+      } catch {
+        copied = copyWithSelection(email);
+      } finally {
+        copying = false;
+      }
+
+      if (copied) {
+        copyStatus.textContent = 'Copied';
+        resetConfirmation = setTimeout(() => { copyStatus.textContent = ''; }, 2000);
+      } else {
+        copyStatus.textContent = 'Copy manually: ' + email;
+      }
+    });
+  </script>
+</body>
+</html>
